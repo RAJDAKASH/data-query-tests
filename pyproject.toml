@@ -1,0 +1,19 @@
+[project]
+name = "data-query-tests"
+version = "0.1.0"
+description = "Tests for queries that join a database, a Parquet file and a CSV file"
+requires-python = ">=3.11"
+dependencies = ["duckdb>=1.1,<2"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/querylayer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
